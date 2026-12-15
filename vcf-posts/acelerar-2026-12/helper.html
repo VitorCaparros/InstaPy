@@ -1,0 +1,14 @@
+<!DOCTYPE html><html><body><script>
+(function(){
+var base='https://raw.githubusercontent.com/VitorCaparros/InstaPy/claude/project-thread-4gjnul/vcf-posts/acelerar-2026-12/';
+window.addEventListener('message',async function(e){
+ if(!e.data||!e.data.names)return;
+ for(const n of e.data.names){
+  try{const r=await fetch(base+n);const b=await r.arrayBuffer();
+   parent.postMessage({vcf:1,name:n,buf:b,type:n.endsWith('.mp4')?'video/mp4':'image/jpeg'},'*',[b]);}
+  catch(x){parent.postMessage({vcf:1,name:n,err:String(x)},'*');}
+ }
+});
+parent.postMessage({vcfready:1},'*');
+})();
+</script></body></html>
